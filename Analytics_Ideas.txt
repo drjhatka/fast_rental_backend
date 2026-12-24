@@ -1,0 +1,9 @@
+# Goals
+
+# Top 5 trending actors with the film name
+
+# Top 5 most trending films
+
+# Customer Geographic Distribution
+
+# Top 5 Customers who spent most
