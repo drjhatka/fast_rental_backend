@@ -1,9 +1,8 @@
 import os
-from dotenv import load_dotenv
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-load_dotenv()
+
 
 DB_HOST =           os.getenv("DB_HOST")
 DB_PORT =           os.getenv("DB_PORT")
@@ -11,6 +10,7 @@ DB_USER =           os.getenv("DB_USER")
 DB_PASSWORD =       os.getenv("DB_PASSWORD")
 DB_NAME =           os.getenv("DB_NAME")
 
+ALEMBIC_DEFAULT_PASSWORD =os.getenv("ALEMBIC_DEFAULT_PASSWORD")
 
 
 if not all([DB_USER, DB_PASSWORD]):
@@ -32,5 +32,6 @@ class Settings(BaseSettings):
     DB_HOST: str
     DB_PASSWORD: str
     DB_NAME: str
+    ALEMBIC_DEFAULT_PASSWORD:str
 
 settings = Settings()
