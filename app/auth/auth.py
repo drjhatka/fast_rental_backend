@@ -10,7 +10,7 @@ from sqlalchemy import select
 
 from app.database import get_db
 from app.config import settings 
-from app.models.user import User
+from app.models.user import UserAccount
 from app.schemas.auth import TokenData, TokenPair
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
@@ -87,7 +87,7 @@ def create_refresh_token(sub:str, email:str, role:str) -> str:
 def get_current_user(
     token: Annotated[str, Depends(oauth2_scheme)],
     db: Annotated[Session, Depends(get_db)],
-) -> User:
+) -> UserAccount:
     try:
         payload = decode_token(token)
         #print(payload.get("sub"))
@@ -98,16 +98,16 @@ def get_current_user(
     except (jwt.PyJWTError, KeyError, ValueError):    
         print(token)       
         raise _CRED_EXC
-    user =  db.get(User, user_id_pk) # fetch user from the database
+    user =  db.get(UserAccount, user_id_pk) # fetch user from the database
     if user is None:
         raise _CRED_EXC # raise credential exception on user being null
     return user
 
-CurrentUser = Annotated[User, Depends(get_current_user)]
+CurrentUser = Annotated[UserAccount, Depends(get_current_user)]
 
 def require_role(*roles: str):
     """Dependency : require_role"""
-    def checker(current_user: CurrentUser) -> User:
+    def checker(current_user: CurrentUser) -> UserAccount:
         if current_user.role not in roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

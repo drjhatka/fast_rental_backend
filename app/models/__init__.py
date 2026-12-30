@@ -12,7 +12,7 @@ from app.models.customer     import Customer
 from app.models.inventory    import Inventory
 from app.models.rental       import Rental
 from app.models.payment      import Payment
-from app.models.user         import User
+from app.models.user         import UserAccount
 
 __all__ = [
     "Base",
@@ -21,5 +21,5 @@ __all__ = [
     "Language", "Category", "Actor", "Film",
     "Store", "Staff", "Customer",
     "Inventory", "Rental", "Payment",
-    "User",
+    "UserAccount",
 ]

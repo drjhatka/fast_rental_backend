@@ -2,8 +2,6 @@ import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-
-
 DB_HOST =           os.getenv("DB_HOST")
 DB_PORT =           os.getenv("DB_PORT")
 DB_USER =           os.getenv("DB_USER")
@@ -26,6 +24,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
+    
     # App
     DB_USER: str
     DB_PORT: int          #  int, so "3306" gets coerced to 3306

@@ -20,7 +20,7 @@ class AddressOut(BaseModel):
     postal_code: str | None = None
     phone: str
     city: CityOut
-   
+
 
 
 class CustomerListItem(BaseModel):

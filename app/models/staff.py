@@ -24,7 +24,7 @@ class Staff(Base):
     store_id:   Mapped[int]          = mapped_column(ForeignKey("store.store_id"), index=True)
     active:     Mapped[bool]         = mapped_column(Boolean, default=True)
     username:   Mapped[str]          = mapped_column(String(16), unique=True, index=True)
-    password:   Mapped[str]          = mapped_column(String(40))  # SHA1 in Sakila, NOT bcrypt
+    password:   Mapped[str]          = mapped_column(String(40))
     hashed_password:   Mapped[str]   = mapped_column(String(255), nullable=True) 
     
     address: Mapped["Address"] = relationship(back_populates="staff")

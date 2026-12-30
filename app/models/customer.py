@@ -1,7 +1,7 @@
 from datetime import date
 from typing import TYPE_CHECKING
-
-from sqlalchemy import Boolean, Date, ForeignKey, SmallInteger, String, text
+from datetime import datetime
+from sqlalchemy import Boolean, Date, ForeignKey, SmallInteger, func, String, text,DateTime 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -30,7 +30,12 @@ class Customer(Base):
         server_default=text("1"),
         nullable=False
     )
-
+    last_update: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
     address: Mapped["Address"] = relationship(back_populates="customers")
     store:   Mapped["Store"]   = relationship(back_populates="customers")
 

@@ -4,7 +4,7 @@ from fastapi.security import OAuth2PasswordBearer,OAuth2PasswordRequestForm
 from sqlalchemy import select
 from typing import Annotated
 from sqlalchemy.exc import IntegrityError
-from app.models.user import User
+from app.models.user import UserAccount as User
 
 from app.schemas.user       import UserCreate, UserOut, RegisterIn
 from app.auth.auth          import (verify_password, 

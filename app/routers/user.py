@@ -3,7 +3,7 @@ from sqlalchemy import select, func, table, column
 from sqlalchemy.orm import Session
 from app.database import get_db 
 from app.auth.auth import require_role
-from app.models.user import User
+from app.models.user import UserAccount as User
 from fastapi import APIRouter, Depends, Query, HTTPException, Response
 from app.schemas.user import UserListOut, UserRole
 

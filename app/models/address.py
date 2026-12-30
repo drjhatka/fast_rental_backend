@@ -25,7 +25,7 @@ class City(Base):
 
     city_id:    Mapped[int] = mapped_column(SmallInteger, primary_key=True)
     city:       Mapped[str] = mapped_column(String(50))
-    country_id: Mapped[int] = mapped_column(ForeignKey("country.country_id"), index=True)
+    country_id: Mapped[int] = mapped_column(ForeignKey("country.country_id"), name="fk_city_country", index=True)
 
     country:   Mapped["Country"]       = relationship(back_populates="cities")
     addresses: Mapped[list["Address"]] = relationship(back_populates="city") # one city can have many addresses
@@ -38,7 +38,7 @@ class Address(Base):
     address:     Mapped[str]        = mapped_column(String(50))
     address2:    Mapped[str | None] = mapped_column(String(50))
     district:    Mapped[str]        = mapped_column(String(20))
-    city_id:     Mapped[int]        = mapped_column(ForeignKey("city.city_id"), index=True)
+    city_id:     Mapped[int]        = mapped_column(ForeignKey("city.city_id", name="fk_address_city"), index=True)
     postal_code: Mapped[str | None] = mapped_column(String(10))
     phone:       Mapped[str]        = mapped_column(String(20))
 
