@@ -30,9 +30,9 @@ SPECIAL_FEATURES_ORDER = (
 )
 
 VALID_SPECIAL_FEATURES = set(SPECIAL_FEATURES_ORDER)
-#_FEATURE_ORDER = {name: i for i, name in enumerate(SPECIAL_FEATURES_ORDER)}
 
-
+SRID_PREFIX_BYTES = 4
+SAKILA_POINT_BYTES = 25  # 4-byte SRID + 21-byte WKB POINT
 
 TABLE_SPECS: list[tuple[str, Sequence[Sequence[Any]], list[str]]] = [
     ("address", addresses, ['address_id', 'address', 'address2', 'district', 'city_id', 'postal_code', 'phone', 'location', 'last_update']),
@@ -54,10 +54,6 @@ TABLE_SPECS: list[tuple[str, Sequence[Sequence[Any]], list[str]]] = [
     ("language", languages, ['language_id', 'name', 'last_update']),
 
 ]
-
-
-SRID_PREFIX_BYTES = 4
-SAKILA_POINT_BYTES = 25  # 4-byte SRID + 21-byte WKB POINT
 
 
 def normalize_location(value: object) -> bytes | None:
@@ -149,11 +145,14 @@ def parse_and_normalize_data(raw_data: Sequence[Sequence[Any]],
             cleaned = item["email"].strip().lower()
             item["email"] = cleaned or None
         
+        # Accept only predefined values
         if "rating" in item:
             item["rating"] = normalize_rating(item["rating"])
 
+        # normalize special features set of film
         if "special_features" in item:
             item["special_features"] = normalize_special_features(item["special_features"])
+        
         # normalize location geometry data
         if "location" in item:
             item["location"] = normalize_location(item["location"])  
@@ -173,11 +172,5 @@ def convert_and_prepare_data():
             table_name: parse_and_normalize_data(raw_rows, cols, table_name)
             for table_name, raw_rows, cols in TABLE_SPECS
         }
-    pprint.pprint(all_data["film_actor"][:2])
     
     return all_data
-
-#if __name__ == "__main__":
-    
-    #convert_and_prepare_data()
-    
