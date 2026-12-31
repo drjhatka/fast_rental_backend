@@ -10,21 +10,36 @@ def backfill_customers_to_user_account(conn: Connection) -> None:
         text(
             """
             INSERT INTO user_account (
-                first_name, last_name, email, role, hashed_password,
-                source_type, source_id,
-                address, address2, district, city, postal_code, country, phone,
-                active, created_at, last_update
+                first_name, 
+                last_name, 
+                email, 
+                role, 
+                hashed_password,
+                source_type, 
+                source_id,
+                address, 
+                address2,
+                location, 
+                district, 
+                city, 
+                postal_code, 
+                country, 
+                phone,
+                active, 
+                created_at, 
+                last_update
             )
             SELECT
                 c.first_name,
                 c.last_name,
-                NULLIF(c.email, ''),
+                NULLIF(c.email, ''),                
                 'CUSTOMER',
                 :default_hash,
                 'customer',
                 c.customer_id,
                 a.address,
                 a.address2,
+                a.location,
                 a.district,
                 ci.city,
                 a.postal_code,
@@ -42,7 +57,7 @@ def backfill_customers_to_user_account(conn: Connection) -> None:
                 ON co.country_id = ci.country_id
             LEFT JOIN user_account ua
                 ON ua.source_type = 'customer' AND ua.source_id = c.customer_id
-            WHERE ua.id IS NULL
+            WHERE ua.user_account_id IS NULL
             """
         ),
         {"default_hash":default_hash},
@@ -71,7 +86,7 @@ def backfill_staff_and_managers_to_user_account(conn: Connection) -> None:
                 st.last_name,
                 NULLIF(st.email, ''),
                 st.username,
-                st.password,
+                :default_hash,
                 a.address,
                 a.address2,
                 a.district,
@@ -88,9 +103,10 @@ def backfill_staff_and_managers_to_user_account(conn: Connection) -> None:
             LEFT JOIN country co ON co.country_id = ci.country_id
             LEFT JOIN user_account ua
                 ON ua.source_type = 'staff' AND ua.source_id = st.staff_id
-            WHERE ua.id IS NULL
+            WHERE ua.user_account_id IS NULL
             """
-        )
+        ),
+        {"default_hash":default_hash},
     )
 
 def verify_backfill_counts(conn: Connection) -> dict[str, int]:
@@ -100,13 +116,13 @@ def verify_backfill_counts(conn: Connection) -> dict[str, int]:
             "SELECT COUNT(*) FROM customer c "
             "LEFT JOIN user_account ua "
             "  ON ua.source_type = 'customer' AND ua.source_id = c.customer_id "
-            "WHERE ua.id IS NULL"
+            "WHERE ua.user_account_id IS NULL"
         ),
         "missing_staff_accounts": (
             "SELECT COUNT(*) FROM staff st "
             "LEFT JOIN user_account ua "
             "  ON ua.source_type = 'staff' AND ua.source_id = st.staff_id "
-            "WHERE ua.id IS NULL"
+            "WHERE ua.user_account_id IS NULL"
         ),
         "duplicate_emails": (
             "SELECT COUNT(*) FROM ("
