@@ -22,6 +22,14 @@ class AddressOut(BaseModel):
     city: CityOut
 
 
+class CustomerOut(BaseModel):
+    customer_id: int
+    first_name: str
+    last_name: str | None = None
+    email: str
+    store_id:int
+    address: AddressOut
+    active: bool
 
 class CustomerListItem(BaseModel):
     customer_id: int
@@ -33,7 +41,6 @@ class CustomerListItem(BaseModel):
     address: str | None
     phone: str | None
     district: str | None
-    phone: str | None
     postal_code: str | None
     current_rentals: int = 0
     has_overdue: bool = False
@@ -53,7 +60,7 @@ class CustomerDetail(BaseModel):
     email: str | None
     active: bool
     address: AddressOut
-    create_date: datetime
+    created_at: datetime
 
 
 class RentalOut(BaseModel):

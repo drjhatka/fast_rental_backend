@@ -46,7 +46,7 @@ def backfill_customers_to_user_account(conn: Connection) -> None:
                 co.country,
                 a.phone,
                 c.active,
-                c.create_date,
+                c.created_at,
                 c.last_update
             FROM customer c
             LEFT JOIN address a

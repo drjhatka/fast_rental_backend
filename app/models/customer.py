@@ -23,7 +23,7 @@ class Customer(Base):
     email:       Mapped[str | None] = mapped_column(String(50))
     address_id:  Mapped[int]        = mapped_column(ForeignKey("address.address_id"), index=True)
 
-    create_date: Mapped[date]       = mapped_column(Date)
+    created_at: Mapped[date]       = mapped_column(Date)
     active: Mapped[bool] = mapped_column(
         Boolean, 
         default=True, 

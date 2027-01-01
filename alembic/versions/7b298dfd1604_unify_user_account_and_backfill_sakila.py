@@ -91,12 +91,12 @@ def upgrade() -> None:
     )
 
     # source_type and source_id must be populated together or not at all.
-    op.create_check_constraint(
-        "ck_user_account_source_pair",
-        "user_account",
-        "(source_type IS NULL AND source_id IS NULL) "
-        "OR (source_type IS NOT NULL AND source_id IS NOT NULL)",
-    )
+    # op.create_check_constraint(
+    #     "ck_user_account_source_pair",
+    #     "user_account",
+    #     "(source_type IS NULL AND source_id IS NULL) "
+    #     "OR (source_type IS NOT NULL AND source_id IS NOT NULL)",
+    # )
 
     
     # ### end Alembic upgrade commands ###

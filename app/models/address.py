@@ -2,7 +2,8 @@ from typing import TYPE_CHECKING
 
 from sqlalchemy import ForeignKey, SmallInteger, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-
+from geoalchemy2.elements import WKBElement
+from geoalchemy2 import Geometry
 from app.models.base import Base
 
 if TYPE_CHECKING:
@@ -41,10 +42,13 @@ class Address(Base):
     city_id:     Mapped[int]        = mapped_column(ForeignKey("city.city_id", name="fk_address_city"), index=True)
     postal_code: Mapped[str | None] = mapped_column(String(10))
     phone:       Mapped[str]        = mapped_column(String(20))
-
+    location: Mapped[WKBElement | None] = mapped_column(
+            Geometry(geometry_type="GEOMETRY", srid=0, spatial_index=False),
+            nullable=True,
+        )
     city: Mapped["City"] = relationship(back_populates="addresses")
 
     customers: Mapped[list["Customer"]] = relationship(back_populates="address")
     staff:     Mapped[list["Staff"]]    = relationship(back_populates="address")
     store:     Mapped["Store | None"]   = relationship(back_populates="address", uselist=False)
-    user:      Mapped["User | None"]    = relationship(back_populates="address", uselist=False)
+   

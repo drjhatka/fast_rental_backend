@@ -39,7 +39,7 @@ TABLE_SPECS: list[tuple[str, Sequence[Sequence[Any]], list[str]]] = [
     ("city", cities, ['city_id', 'city', 'country_id', 'last_update']),
     ("country", countries, ['country_id', 'country', 'last_update']),
     ("actor", actors, ['actor_id', 'first_name', 'last_name', 'last_update']),
-    ("customer", customers, ['customer_id', 'store_id', 'first_name', 'last_name', 'email', 'address_id', 'active', 'create_date', 'last_update']),
+    ("customer", customers, ['customer_id', 'store_id', 'first_name', 'last_name', 'email', 'address_id', 'active', 'created_at', 'last_update']),
     ("staff", staffs, ['staff_id', 'first_name', 'last_name', 'address_id', 'image_url', 'email', 'store_id', 'active', 'username', 'last_update']),
     ("store", stores, ['store_id', 'manager_staff_id', 'address_id', 'last_update']),
     ("film", films, ['film_id', 'title', 'description', 'release_year', 'language_id', 'original_language_id', 'rental_duration', 'rental_rate', 'length', 'replacement_cost', 'rating', 'special_features', 'last_update']),
